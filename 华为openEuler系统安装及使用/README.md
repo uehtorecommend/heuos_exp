@@ -66,6 +66,24 @@ ip -br addr
 
 用前两项核对发行版和 `x86_64` 架构；第三项核对当前用户；后两项查看根文件系统和网卡地址。**移除 ISO 后还能登录**，是判断安装到虚拟硬盘成功的关键。
 
+
+<details>
+<summary>实拍：从登录提示到进入命令行</summary>
+
+**硬盘启动后等待登录**
+
+![硬盘启动后等待登录](images/terminal/25.png)
+
+**输入用户名后出现 Password 提示**
+
+![输入用户名后出现 Password 提示](images/terminal/26.png)
+
+**登录成功，进入命令行**
+
+![登录成功，进入命令行](images/terminal/27.png)
+
+</details>
+
 ## 5. 完成课程的目录和文本实验
 
 课程要求在根目录下建立以学号和姓名全拼命名的目录，并在其中创建 `OpenEuler6.txt`。下面用虚构的 **student-demo** 演示。个人提交时在本地替换，公开截图继续使用示例值。
@@ -78,6 +96,24 @@ sudo chown "$(id -un):$(id -gn)" /student-demo
 cd /student-demo
 pwd
 ~~~
+
+
+<details>
+<summary>实拍：创建目录并打开实验文件</summary>
+
+**mkdir 创建目录并用 ls 核对**
+
+![mkdir 创建目录并用 ls 核对](images/terminal/28.png)
+
+**cd 切换目录，用 vi 打开 OpenEuler6.txt**
+
+![cd 切换目录，用 vi 打开 OpenEuler6.txt](images/terminal/29.png)
+
+**vi 编辑文本**
+
+![vi 编辑文本](images/terminal/30.png)
+
+</details>
 
 **练习五种文本写入方式。** 先用 `vi OpenEuler6.txt` 打开文件，按 `i` 输入 `student-demo`，按 Esc，输入 `:wq` 回车。执行 `cat OpenEuler6.txt` 应看到同一行。再用不同文件练习余下四种方式。首次运行时 `>` 创建或覆盖文件，`>>` 向末尾追加。
 
@@ -96,6 +132,40 @@ printf '%s\n' 'screen and file' | tee tee.txt
 cat tee.txt
 ~~~
 
+
+<details>
+<summary>实拍：写入文本并读回核对</summary>
+
+**echo 写入一行**
+
+![echo 写入一行](images/terminal/31.png)
+
+**cat 核对首次写入**
+
+![cat 核对首次写入](images/terminal/32.png)
+
+**printf 追加两行**
+
+![printf 追加两行](images/terminal/33.png)
+
+**cat -n 核对行号**
+
+![cat -n 核对行号](images/terminal/34.png)
+
+**cat 多行输入**
+
+![cat 多行输入](images/terminal/35.png)
+
+**cat 核对多行文件**
+
+![cat 核对多行文件](images/terminal/36.png)
+
+**tee 同时写入文件并输出**
+
+![tee 同时写入文件并输出](images/terminal/37.png)
+
+</details>
+
 **查看、复制并核对。** 第一条命令应打印文件前两行，第二条只打印最后一行。`stat` 显示大小、权限和修改时间。`cmp` 比较副本内容，两个文件相同时执行后面的提示。
 
 ~~~bash
@@ -111,6 +181,40 @@ ls *.txt
 ~~~
 
 在删除提示处核对文件名后输入 `y`。这时列表里应保留 `notes.txt`，副本已消失。
+
+
+<details>
+<summary>实拍：截取文本、查看文件属性、复制和删除</summary>
+
+**head 查看开头**
+
+![head 查看开头](images/terminal/38.png)
+
+**tail 查看末行**
+
+![tail 查看末行](images/terminal/39.png)
+
+**ls 列出文本文件**
+
+![ls 列出文本文件](images/terminal/40.png)
+
+**ls -lh 查看文件属性**
+
+![ls -lh 查看文件属性](images/terminal/41.png)
+
+**stat 查看详细属性**
+
+![stat 查看详细属性](images/terminal/42.png)
+
+**cp 复制文件**
+
+![cp 复制文件](images/terminal/43.png)
+
+**rm -i 确认删除副本**
+
+![rm -i 确认删除副本](images/terminal/44.png)
+
+</details>
 
 **练习目录操作。** 下面仅清理本例新建的练习子目录。若 `mkdir practice` 提示目录已存在，先停止，另选空目录练习。
 
@@ -128,6 +232,32 @@ cd ~
 pwd
 ~~~
 
+
+<details>
+<summary>实拍：隐藏文件、切换目录及多层目录操作</summary>
+
+**ls -a 查看隐藏文件**
+
+![ls -a 查看隐藏文件](images/terminal/45.png)
+
+**cd .. 返回上级目录**
+
+![cd .. 返回上级目录](images/terminal/46.png)
+
+**touch 创建文件并核对**
+
+![touch 创建文件并核对](images/terminal/47.png)
+
+**递归列出并清理练习子目录**
+
+![递归列出并清理练习子目录](images/terminal/48.png)
+
+**mkdir -p 创建多层目录**
+
+![mkdir -p 创建多层目录](images/terminal/49.png)
+
+</details>
+
 最后可回到 `/student-demo`，重新查看 `OpenEuler6.txt`。能在重启后读回文件，就完成了从安装、启动到数据持久化的验证。实验取证可依次记录安装摘要、移除 ISO 后的系统版本、文件内容与属性，以及副本核对和删除结果。
 
 ## 常见问题
@@ -140,3 +270,12 @@ pwd
 | 重启又回到安装向导 | 退出并移除光驱中的 ISO，确认虚拟硬盘已连接，再从硬盘启动。 |
 | 最小安装后出现黑底登录界面 | 这是本次实验的正常界面。看到 `login:` 后输入用户名；若等候超时又回到该提示，从用户名重新输入。 |
 | vi 报 E325，提示交换文件已存在 | 先确认是否还有其他编辑会话。若上次异常退出，可在文件所在目录用 `vi -r OpenEuler6.txt` 恢复，将结果另存并核对。确认恢复完成且没有其他会话后，再处理遗留的交换文件。 |
+
+<details>
+<summary>实拍：上次编辑异常退出后的 E325 提示</summary>
+
+**vi 的 E325 交换文件恢复提示**
+
+![vi 的 E325 交换文件恢复提示](images/terminal/50.png)
+
+</details>
